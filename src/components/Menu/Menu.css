@@ -1,0 +1,98 @@
+/* ─── Menu Section ─── */
+.menu {
+  background: var(--cream);
+  padding: var(--section-pad-y) 0;
+}
+
+/* ─── Status text (loading / error / empty) ─── */
+.menu__status {
+  text-align: center;
+  font-style: italic;
+  color: var(--charcoal-light);
+  font-size: 1.05rem;
+  padding: 2rem 0;
+}
+
+.menu__status--error {
+  color: var(--rust);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ─── Card Grid ─── */
+.menu__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.8rem;
+  margin-top: 1rem;
+}
+
+/* single column on small phones */
+@media (max-width: 480px) {
+  .menu__grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+}
+
+/* ─── Individual Card ─── */
+.menu-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(44, 44, 44, 0.07);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(44, 44, 44, 0.12);
+}
+
+/* ─── Image inside card ─── */
+.menu-card__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ─── PDF download button ─── */
+.menu-card__pdf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--rust);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  min-height: 140px;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 0;
+  transition: background 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-card__pdf-btn:hover {
+  background: var(--rust-hover);
+}
+
+.menu-card__pdf-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ─── Label below image / button ─── */
+.menu-card__label {
+  font-family: var(--font-heading);
+  color: var(--rust);
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  padding: 1rem 1.2rem;
+  text-align: center;
+  margin-top: auto;
+}
