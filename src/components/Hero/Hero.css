@@ -1,0 +1,98 @@
+/* ─── Hero ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  overflow: hidden;
+  padding-top: 64px;
+}
+
+/* ─── Decorative peach circle ─── */
+.hero__circle {
+  position: absolute;
+  width: min(520px, 70vw);
+  height: min(520px, 70vw);
+  border-radius: 50%;
+  background: var(--peach);
+  opacity: 0.45;
+  bottom: -10%;
+  right: -8%;
+  pointer-events: none;
+}
+
+/* ─── Content (sits on top of circle) ─── */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 var(--section-pad-x);
+  animation: hero-fade-in 0.9s ease both;
+}
+
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ─── Heading ─── */
+.hero__heading {
+  font-family: var(--font-heading);
+  color: var(--rust);
+  font-size: clamp(3.2rem, 12vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.35em;
+}
+
+/* ─── Tagline ─── */
+.hero__tagline {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--charcoal-light);
+  margin-bottom: 2.2rem;
+  letter-spacing: 0.01em;
+}
+
+/* ─── CTA Button ─── */
+.hero__cta {
+  display: inline-block;
+  background: var(--rust);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  padding: 0 2.2rem;
+  min-height: 52px;
+  line-height: 52px;
+  border-radius: 6px;
+  transition: background 0.25s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero__cta:hover {
+  background: var(--rust-hover);
+  transform: translateY(-2px);
+}
+
+.hero__cta:active {
+  transform: translateY(0);
+}
+
+/* ─── Mobile: make CTA nearly full-width ─── */
+@media (max-width: 480px) {
+  .hero__cta {
+    width: calc(100% - 40px);
+    text-align: center;
+  }
+  .hero__circle {
+    width: 75vw;
+    height: 75vw;
+    bottom: -15%;
+    right: -20%;
+  }
+}

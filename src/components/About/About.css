@@ -1,0 +1,20 @@
+/* ─── About ─── */
+.about {
+  background: var(--cream);
+  padding: var(--section-pad-y) 0;
+}
+
+.about__inner {
+  max-width: 680px;
+  text-align: center;
+}
+
+.about__text {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--charcoal);
+  max-width: 600px;
+  margin: 0 auto;
+}
